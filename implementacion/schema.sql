@@ -1,0 +1,1 @@
+﻿-- Schema inicial MySQL
