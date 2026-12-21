@@ -1,4 +1,4 @@
-﻿-- Schema inicial MySQL
+-- Schema inicial MySQL
 CREATE DATABASE IF NOT EXISTS academia_ia
   CHARACTER SET utf8mb4
   COLLATE utf8mb4_unicode_ci;

@@ -1,0 +1,19 @@
+.app-header {
+  padding: 1.25rem 1.75rem;
+  background: var(--azul-900);
+  border-bottom: 3px solid var(--naranja-600);
+  color: var(--blanco);
+}
+
+.app-header__title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--blanco);
+}
+
+.app-header__subtitle {
+  margin: 0.25rem 0 0;
+  font-size: 0.85rem;
+  color: var(--amarillo-200);
+}

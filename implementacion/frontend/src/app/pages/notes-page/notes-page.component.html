@@ -1,0 +1,59 @@
+<div class="layout">
+  <app-course-list
+    [courses]="courses"
+    [selectedId]="selectedCourse?.id ?? null"
+    (courseSelected)="selectCourse($event)"
+  />
+
+  <main class="content">
+    <header class="content__header">
+      <h1 class="content__title">
+        {{ selectedCourse ? selectedCourse.name : 'Apuntes' }}
+      </h1>
+      <button class="button button--ghost" type="button" (click)="reload()">
+        Recargar
+      </button>
+    </header>
+
+    @if (errorMessage) {
+      <p class="alert alert--error">{{ errorMessage }}</p>
+    }
+
+    <div class="content__grid">
+      <section class="card">
+        <h2 class="card__title">Apuntes del curso</h2>
+
+        @if (loadingNotes) {
+          <p class="detail__empty">Cargando apuntes…</p>
+        } @else if (notes.length === 0) {
+          <p class="detail__empty">Todavía no hay apuntes en este curso.</p>
+        } @else {
+          <ul class="notes">
+            @for (note of notes; track note.id) {
+              <li>
+                <button
+                  type="button"
+                  class="notes__item"
+                  [class.is-active]="selectedNote?.id === note.id"
+                  (click)="selectNote(note)"
+                >
+                  <span class="notes__title">{{ note.title }}</span>
+                  <span class="badge">{{ note.sourceType }}</span>
+                </button>
+              </li>
+            }
+          </ul>
+        }
+      </section>
+
+      <app-note-form
+        [courses]="courses"
+        [selectedCourseId]="selectedCourse?.id ?? null"
+        (courseChanged)="selectCourse($event)"
+        (noteCreated)="onNoteCreated($event)"
+      />
+    </div>
+
+    <app-note-detail [note]="selectedNote" />
+  </main>
+</div>

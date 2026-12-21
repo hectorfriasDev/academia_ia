@@ -1,0 +1,22 @@
+<aside class="sidebar">
+  <h2 class="sidebar__title">Cursos</h2>
+
+  @if (courses.length === 0) {
+    <p class="sidebar__empty">No hay cursos cargados.</p>
+  }
+
+  <ul class="sidebar__list">
+    @for (course of courses; track course.id) {
+      <li>
+        <button
+          type="button"
+          class="sidebar__item"
+          [class.is-active]="course.id === selectedId"
+          (click)="select(course)"
+        >
+          {{ course.name }}
+        </button>
+      </li>
+    }
+  </ul>
+</aside>

@@ -73,7 +73,7 @@ Supuestos a validar:
 - [x] Implementar `AiService` con `summarizeAndTag(rawText)` y rama mock activada por `AI_MOCK=true`.
 - [x] Endpoint `POST /notes` que guarde el apunte, llame a `AiService` y persista `summary` + `tags_json`.
 - [x] Endpoints `GET /courses`, `GET /notes?courseId=`, `GET /notes/:id`.
-- [ ] Frontend Angular: servicio HTTP, listado de cursos, formulario de nuevo apunte y detalle con resumen y tags.
+- [x] Frontend Angular: servicio HTTP, listado de cursos, formulario de nuevo apunte y detalle con resumen y tags.
 - [x] Verificación: crear un apunte y comprobar en MySQL que `summary` y `tags_json` no son `NULL`.
 
 ### Outcome 2 — Generación y aprobación de evaluaciones con MiniMax / mock
@@ -92,5 +92,5 @@ Supuestos a validar:
 
 - [ ] `.env.example` con variables de DB, `AI_MOCK` y credenciales de MiniMax (sin commitear `.env`).
 - [x] Validación de DTOs y manejo de errores HTTP en el backend.
-- [ ] CORS configurado entre frontend y backend.
+- [x] CORS configurado entre frontend y backend.
 - [ ] Prueba manual end-to-end de ambos outcomes con `AI_MOCK=true`.

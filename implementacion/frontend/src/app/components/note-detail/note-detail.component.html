@@ -1,0 +1,31 @@
+<section class="card">
+  @if (note) {
+    <header class="detail__header">
+      <h2 class="card__title">{{ note.title }}</h2>
+      <span class="badge">{{ note.sourceType }}</span>
+    </header>
+
+    <h3 class="detail__subtitle">Resumen</h3>
+    <p class="detail__summary">
+      {{ note.summary ?? 'Sin resumen generado.' }}
+    </p>
+
+    <h3 class="detail__subtitle">Tags</h3>
+    @if (tags.length > 0) {
+      <ul class="tags">
+        @for (tag of tags; track tag) {
+          <li class="tags__item">{{ tag }}</li>
+        }
+      </ul>
+    } @else {
+      <p class="detail__empty">Sin tags generados.</p>
+    }
+
+    <details class="detail__raw">
+      <summary>Ver contenido original</summary>
+      <pre class="detail__raw-text">{{ note.rawText }}</pre>
+    </details>
+  } @else {
+    <p class="detail__empty">Selecciona un apunte para ver el detalle.</p>
+  }
+</section>

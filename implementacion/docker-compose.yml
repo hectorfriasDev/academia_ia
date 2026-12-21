@@ -3,7 +3,12 @@ services:
     image: mysql:8.0
     container_name: academia_ia_mysql
     restart: unless-stopped
+    # LANG/LC_ALL: el cliente `mysql` usa el locale para elegir charset; con POSIX
+    # usaba latin1 y el seed de schema.sql quedaba doblemente codificado.
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
     environment:
+      LANG: C.UTF-8
+      LC_ALL: C.UTF-8
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?falta MYSQL_ROOT_PASSWORD en implementacion/.env}
       MYSQL_DATABASE: ${MYSQL_DATABASE:-academia_ia}
       MYSQL_USER: ${MYSQL_USER:-academia_user}
