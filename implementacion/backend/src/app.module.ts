@@ -5,8 +5,9 @@ import { join } from 'path';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { CoursesModule } from './courses/courses.module';
-import { Course, Note } from './entities';
+import { Course, Note, Quiz, QuizQuestion } from './entities';
 import { NotesModule } from './notes/notes.module';
+import { QuizzesModule } from './quizzes/quizzes.module';
 
 @Module({
   imports: [
@@ -26,7 +27,7 @@ import { NotesModule } from './notes/notes.module';
         username: config.get<string>('DB_USER'),
         password: config.get<string>('DB_PASSWORD'),
         database: config.get<string>('DB_NAME'),
-        entities: [Course, Note],
+        entities: [Course, Note, Quiz, QuizQuestion],
         autoLoadEntities: true,
         synchronize: false,
         extra: { allowPublicKeyRetrieval: true },
@@ -34,6 +35,7 @@ import { NotesModule } from './notes/notes.module';
     }),
     CoursesModule,
     NotesModule,
+    QuizzesModule,
   ],
   controllers: [AppController],
   providers: [AppService],

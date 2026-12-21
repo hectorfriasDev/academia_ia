@@ -72,25 +72,31 @@ Supuestos a validar:
 - [x] Implementar `NotesModule`: servicio, controlador y DTOs (`CreateNoteDto` con `courseId`, `title`, `sourceType`, `rawText`).
 - [x] Implementar `AiService` con `summarizeAndTag(rawText)` y rama mock activada por `AI_MOCK=true`.
 - [x] Endpoint `POST /notes` que guarde el apunte, llame a `AiService` y persista `summary` + `tags_json`.
+- [x] Endpoint `POST /notes/upload` (multipart) que valida el archivo, extrae el texto del PDF con `pdf-parse` y persiste el apunte con `sourceType: 'PDF'` reutilizando `NotesService` + `AiService`.
+- [x] Rechazo con `400 Bad Request` cuando el PDF no tiene texto extraíble (escaneo) o no es un PDF válido.
 - [x] Endpoints `GET /courses`, `GET /notes?courseId=`, `GET /notes/:id`.
 - [x] Frontend Angular: servicio HTTP, listado de cursos, formulario de nuevo apunte y detalle con resumen y tags.
+- [x] Frontend Angular: carga real de archivos PDF desde la PC (`input type="file"`) cuando el origen es PDF.
 - [x] Verificación: crear un apunte y comprobar en MySQL que `summary` y `tags_json` no son `NULL`.
+- [x] Verificación: subir un PDF con texto y comprobar en MySQL `source_type = 'PDF'` con `summary` y `tags_json` no nulos.
 
 ### Outcome 2 — Generación y aprobación de evaluaciones con MiniMax / mock
 
-- [ ] Crear entidades `Quiz` y `QuizQuestion` mapeadas a `quizzes` y `quiz_questions`.
-- [ ] Implementar `QuizzesModule`: servicio, controlador y DTOs (`CreateQuizDto` con `noteId`, `title`, `difficulty`, `questionCount`).
-- [ ] Implementar `AiService.generateQuiz(rawText, difficulty, questionCount)` con salida estructurada (preguntas `MCQ`/`TF`, `correctAnswer`, `justification`).
-- [ ] Endpoint `POST /quizzes` que cree la evaluación siempre en estado `DRAFT` con sus preguntas (`order_index`).
-- [ ] Endpoint `PATCH /quizzes/:id` para editar título, dificultad y preguntas del borrador.
-- [ ] Endpoint `PATCH /quizzes/:id/approve` que pase a `APPROVED` y setee `approved_at`.
-- [ ] Endpoints `GET /quizzes?noteId=` y `GET /quizzes/:id`.
-- [ ] Frontend Angular: pantalla de generación desde un apunte, vista de revisión editable y botón "Aprobar" con confirmación.
-- [ ] Verificación: generar una evaluación en modo mock, editarla, aprobarla y comprobar `status = 'APPROVED'` y `approved_at` en MySQL.
+> Nota: en este Outcome la calificación del quiz (`POST /quizzes/:id/submit`) se calcula en memoria y se devuelve en la respuesta, sin tabla de intentos ni persistencia; el estado `DRAFT` → `APPROVED` de `quizzes` se mantiene sin cambios.
+
+- [x] Crear entidades `Quiz` y `QuizQuestion` mapeadas a `quizzes` y `quiz_questions`.
+- [x] Implementar `QuizzesModule`: servicio, controlador y DTOs (`CreateQuizDto` con `noteId`, `title`, `difficulty`, `questionCount`).
+- [x] Implementar `AiService.generateQuiz(rawText, difficulty, questionCount)` con salida estructurada (preguntas `MCQ`/`TF`, `correctAnswer`, `justification`).
+- [x] Endpoint `POST /quizzes` que cree la evaluación siempre en estado `DRAFT` con sus preguntas (`order_index`).
+- [x] Endpoint `PATCH /quizzes/:id` para editar título, dificultad y preguntas del borrador.
+- [x] Endpoint `PATCH /quizzes/:id/approve` que pase a `APPROVED` y setee `approved_at`.
+- [x] Endpoints `GET /quizzes?noteId=` y `GET /quizzes/:id`.
+- [x] Frontend Angular: pantalla de generación desde un apunte, vista de revisión editable y botón "Aprobar" con confirmación.
+- [x] Verificación: generar una evaluación en modo mock, editarla, aprobarla y comprobar `status = 'APPROVED'` y `approved_at` en MySQL.
 
 ### Transversal
 
-- [ ] `.env.example` con variables de DB, `AI_MOCK` y credenciales de MiniMax (sin commitear `.env`).
+- [x] `.env.example` con variables de DB, `AI_MOCK` y credenciales de MiniMax (sin commitear `.env`).
 - [x] Validación de DTOs y manejo de errores HTTP en el backend.
 - [x] CORS configurado entre frontend y backend.
-- [ ] Prueba manual end-to-end de ambos outcomes con `AI_MOCK=true`.
+- [x] Prueba manual end-to-end de ambos outcomes con `AI_MOCK=true`.

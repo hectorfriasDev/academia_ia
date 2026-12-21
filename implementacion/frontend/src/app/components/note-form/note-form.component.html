@@ -24,22 +24,44 @@
 
     <label class="field">
       <span class="field__label">Origen</span>
-      <select class="field__control" formControlName="sourceType">
+      <select class="field__control" formControlName="sourceType" (change)="onSourceTypeChange()">
         @for (type of sourceTypes; track type) {
-          <option [value]="type">{{ type === 'PDF' ? 'PDF (texto extraído)' : 'Texto' }}</option>
+          <option [value]="type">{{ type === 'PDF' ? 'PDF (archivo)' : 'Texto' }}</option>
         }
       </select>
     </label>
 
-    <label class="field">
-      <span class="field__label">Contenido</span>
-      <textarea
-        class="field__control field__control--area"
-        formControlName="rawText"
-        rows="6"
-        placeholder="Pega aquí el contenido del apunte"
-      ></textarea>
-    </label>
+    @if (isPdfSource) {
+      <label class="field">
+        <span class="field__label">Archivo PDF</span>
+        <input
+          #fileInput
+          class="field__control field__control--file"
+          type="file"
+          accept="application/pdf,.pdf"
+          (change)="onFileSelected($event)"
+        />
+        @if (selectedFileName) {
+          <span class="field__hint">{{ selectedFileName }} · {{ fileSizeLabel }}</span>
+        } @else {
+          <span class="field__hint">Subí un PDF con texto seleccionable (máximo 10 MB).</span>
+        }
+      </label>
+
+      @if (fileError) {
+        <p class="alert alert--error">{{ fileError }}</p>
+      }
+    } @else {
+      <label class="field">
+        <span class="field__label">Contenido</span>
+        <textarea
+          class="field__control field__control--area"
+          formControlName="rawText"
+          rows="6"
+          placeholder="Pega aquí el contenido del apunte"
+        ></textarea>
+      </label>
+    }
 
     @if (errorMessage) {
       <p class="alert alert--error">{{ errorMessage }}</p>

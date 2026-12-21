@@ -2,8 +2,9 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { AiService } from '../ai/ai.service';
-import { Course, Note } from '../entities';
+import { Course, Note, SourceType } from '../entities';
 import { CreateNoteDto } from './dto/create-note.dto';
+import { UploadNoteDto } from './dto/upload-note.dto';
 
 @Injectable()
 export class NotesService {
@@ -16,25 +17,16 @@ export class NotesService {
   ) {}
 
   async create(dto: CreateNoteDto): Promise<Note> {
-    const course = await this.coursesRepository.findOne({
-      where: { id: dto.courseId },
-    });
-    if (!course) {
-      throw new NotFoundException(`Curso ${dto.courseId} no encontrado`);
-    }
+    return this.persistNote(
+      dto.courseId,
+      dto.title,
+      dto.sourceType,
+      dto.rawText,
+    );
+  }
 
-    const { summary, tags } = await this.aiService.summarizeAndTag(dto.rawText);
-
-    const note = this.notesRepository.create({
-      courseId: dto.courseId,
-      title: dto.title,
-      sourceType: dto.sourceType,
-      rawText: dto.rawText,
-      summary,
-      tagsJson: tags,
-    });
-
-    return this.notesRepository.save(note);
+  async createFromPdf(dto: UploadNoteDto, rawText: string): Promise<Note> {
+    return this.persistNote(dto.courseId, dto.title, SourceType.PDF, rawText);
   }
 
   findAll(courseId?: number): Promise<Note[]> {
@@ -50,5 +42,32 @@ export class NotesService {
       throw new NotFoundException(`Apunte ${id} no encontrado`);
     }
     return note;
+  }
+
+  private async persistNote(
+    courseId: number,
+    title: string,
+    sourceType: SourceType,
+    rawText: string,
+  ): Promise<Note> {
+    const course = await this.coursesRepository.findOne({
+      where: { id: courseId },
+    });
+    if (!course) {
+      throw new NotFoundException(`Curso ${courseId} no encontrado`);
+    }
+
+    const { summary, tags } = await this.aiService.summarizeAndTag(rawText);
+
+    const note = this.notesRepository.create({
+      courseId,
+      title,
+      sourceType,
+      rawText,
+      summary,
+      tagsJson: tags,
+    });
+
+    return this.notesRepository.save(note);
   }
 }

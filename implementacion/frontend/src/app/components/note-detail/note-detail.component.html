@@ -25,6 +25,8 @@
       <summary>Ver contenido original</summary>
       <pre class="detail__raw-text">{{ note.rawText }}</pre>
     </details>
+
+    <app-quiz-panel [noteId]="note.id" />
   } @else {
     <p class="detail__empty">Selecciona un apunte para ver el detalle.</p>
   }
