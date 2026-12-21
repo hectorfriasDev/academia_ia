@@ -4,7 +4,9 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { join } from 'path';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
+import { CoursesModule } from './courses/courses.module';
 import { Course, Note } from './entities';
+import { NotesModule } from './notes/notes.module';
 
 @Module({
   imports: [
@@ -30,6 +32,8 @@ import { Course, Note } from './entities';
         extra: { allowPublicKeyRetrieval: true },
       }),
     }),
+    CoursesModule,
+    NotesModule,
   ],
   controllers: [AppController],
   providers: [AppService],

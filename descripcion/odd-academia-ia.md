@@ -69,12 +69,12 @@ Supuestos a validar:
 - [x] Levantar MySQL 8.0 en Docker (puerto `3307`) y aplicar `implementacion/schema.sql`.
 - [x] Configurar conexión TypeORM en NestJS con `synchronize: false`.
 - [x] Crear entidades `Course` y `Note` mapeadas a `courses` y `notes`.
-- [ ] Implementar `NotesModule`: servicio, controlador y DTOs (`CreateNoteDto` con `courseId`, `title`, `sourceType`, `rawText`).
-- [ ] Implementar `AiService` con `summarizeAndTag(rawText)` y rama mock activada por `AI_MOCK=true`.
-- [ ] Endpoint `POST /notes` que guarde el apunte, llame a `AiService` y persista `summary` + `tags_json`.
-- [ ] Endpoints `GET /courses`, `GET /notes?courseId=`, `GET /notes/:id`.
+- [x] Implementar `NotesModule`: servicio, controlador y DTOs (`CreateNoteDto` con `courseId`, `title`, `sourceType`, `rawText`).
+- [x] Implementar `AiService` con `summarizeAndTag(rawText)` y rama mock activada por `AI_MOCK=true`.
+- [x] Endpoint `POST /notes` que guarde el apunte, llame a `AiService` y persista `summary` + `tags_json`.
+- [x] Endpoints `GET /courses`, `GET /notes?courseId=`, `GET /notes/:id`.
 - [ ] Frontend Angular: servicio HTTP, listado de cursos, formulario de nuevo apunte y detalle con resumen y tags.
-- [ ] Verificación: crear un apunte y comprobar en MySQL que `summary` y `tags_json` no son `NULL`.
+- [x] Verificación: crear un apunte y comprobar en MySQL que `summary` y `tags_json` no son `NULL`.
 
 ### Outcome 2 — Generación y aprobación de evaluaciones con MiniMax / mock
 
@@ -91,6 +91,6 @@ Supuestos a validar:
 ### Transversal
 
 - [ ] `.env.example` con variables de DB, `AI_MOCK` y credenciales de MiniMax (sin commitear `.env`).
-- [ ] Validación de DTOs y manejo de errores HTTP en el backend.
+- [x] Validación de DTOs y manejo de errores HTTP en el backend.
 - [ ] CORS configurado entre frontend y backend.
 - [ ] Prueba manual end-to-end de ambos outcomes con `AI_MOCK=true`.
