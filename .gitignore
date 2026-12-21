@@ -1,0 +1,53 @@
+# Dependencias
+node_modules/
+
+# Compilados / build
+dist/
+build/
+out/
+.angular/
+*.tsbuildinfo
+
+# Entorno y secretos
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Logs y runtime
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+logs/
+pids/
+*.pid
+*.pid.lock
+*.seed
+report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
+
+# Cobertura / tests
+coverage/
+.nyc_output/
+.c9/
+
+# Temp
+.temp
+.tmp
+
+# IDE / editores
+.vscode/
+.idea/
+.project
+.classpath
+.settings/
+*.launch
+*.sublime-workspace
+
+# OS
+.DS_Store
+Thumbs.db
