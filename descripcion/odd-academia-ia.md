@@ -66,9 +66,9 @@ Supuestos a validar:
 
 ### Outcome 1 — Apuntes con resumen y tags en MySQL
 
-- [ ] Levantar MySQL 8.0 en Docker (puerto `3307`) y aplicar `implementacion/schema.sql`.
-- [ ] Configurar conexión TypeORM en NestJS con `synchronize: false`.
-- [ ] Crear entidades `Course` y `Note` mapeadas a `courses` y `notes`.
+- [x] Levantar MySQL 8.0 en Docker (puerto `3307`) y aplicar `implementacion/schema.sql`.
+- [x] Configurar conexión TypeORM en NestJS con `synchronize: false`.
+- [x] Crear entidades `Course` y `Note` mapeadas a `courses` y `notes`.
 - [ ] Implementar `NotesModule`: servicio, controlador y DTOs (`CreateNoteDto` con `courseId`, `title`, `sourceType`, `rawText`).
 - [ ] Implementar `AiService` con `summarizeAndTag(rawText)` y rama mock activada por `AI_MOCK=true`.
 - [ ] Endpoint `POST /notes` que guarde el apunte, llame a `AiService` y persista `summary` + `tags_json`.
