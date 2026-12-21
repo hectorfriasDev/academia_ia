@@ -50,6 +50,7 @@
         type="submit"
         [disabled]="generating"
       >
+        <span class="icon" aria-hidden="true">quiz</span>
         {{ generating ? 'Generando...' : 'Generar evaluación' }}
       </button>
     </form>
@@ -66,6 +67,7 @@
               <span
                 class="badge"
                 [class.badge--approved]="item.status === 'APPROVED'"
+                [class.badge--draft]="item.status !== 'APPROVED'"
               >
                 {{ item.status }} · {{ item.difficulty }}
               </span>
@@ -79,7 +81,11 @@
   } @else {
     <header class="detail__header">
       <h4 class="card__title">{{ editing ? editTitle : quiz.title }}</h4>
-      <span class="badge" [class.badge--approved]="isApproved">
+      <span
+        class="badge"
+        [class.badge--approved]="isApproved"
+        [class.badge--draft]="!isApproved"
+      >
         {{ quiz.status }} · {{ quiz.difficulty }}
       </span>
     </header>

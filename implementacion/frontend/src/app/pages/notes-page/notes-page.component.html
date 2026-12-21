@@ -1,27 +1,33 @@
-<div class="layout">
-  <app-course-list
-    [courses]="courses"
-    [selectedId]="selectedCourse?.id ?? null"
-    (courseSelected)="selectCourse($event)"
-  />
+<div class="workspace">
+  <header class="workspace__header">
+    <h1 class="workspace__title">
+      <span class="icon" aria-hidden="true">menu_book</span>
+      {{ selectedCourse ? selectedCourse.name : 'Apuntes' }}
+    </h1>
 
-  <main class="content">
-    <header class="content__header">
-      <h1 class="content__title">
-        {{ selectedCourse ? selectedCourse.name : 'Apuntes' }}
-      </h1>
-      <button class="button button--ghost" type="button" (click)="reload()">
-        Recargar
-      </button>
-    </header>
+    <button class="button button--secondary" type="button" (click)="reload()">
+      <span class="icon" aria-hidden="true">refresh</span>
+      Recargar
+    </button>
+  </header>
 
-    @if (errorMessage) {
-      <p class="alert alert--error">{{ errorMessage }}</p>
-    }
+  @if (errorMessage) {
+    <p class="alert alert--error">{{ errorMessage }}</p>
+  }
 
-    <div class="content__grid">
+  <div class="grid">
+    <div class="col col--left">
+      <app-course-list
+        [courses]="courses"
+        [selectedId]="selectedCourse?.id ?? null"
+        (courseSelected)="selectCourse($event)"
+      />
+
       <section class="card">
-        <h2 class="card__title">Apuntes del curso</h2>
+        <header class="card__head">
+          <h2 class="card__title">Apuntes del curso</h2>
+          <span class="card__count">{{ notes.length }}</span>
+        </header>
 
         @if (loadingNotes) {
           <p class="detail__empty">Cargando apuntes…</p>
@@ -45,7 +51,13 @@
           </ul>
         }
       </section>
+    </div>
 
+    <div class="col col--center">
+      <app-note-detail [note]="selectedNote" />
+    </div>
+
+    <div class="col col--right">
       <app-note-form
         [courses]="courses"
         [selectedCourseId]="selectedCourse?.id ?? null"
@@ -53,7 +65,5 @@
         (noteCreated)="onNoteCreated($event)"
       />
     </div>
-
-    <app-note-detail [note]="selectedNote" />
-  </main>
+  </div>
 </div>

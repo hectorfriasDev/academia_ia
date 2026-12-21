@@ -1,5 +1,8 @@
 <section class="card">
-  <h2 class="card__title">Nuevo apunte</h2>
+  <header class="card__head">
+    <h2 class="card__title">Nuevo apunte</h2>
+    <span class="icon" aria-hidden="true">note_add</span>
+  </header>
 
   <form class="form" [formGroup]="form" (ngSubmit)="submit()">
     <label class="field">
@@ -68,6 +71,7 @@
     }
 
     <button class="button button--primary" type="submit" [disabled]="saving">
+      <span class="icon" aria-hidden="true">save</span>
       {{ saving ? 'Guardando…' : 'Guardar apunte' }}
     </button>
   </form>
