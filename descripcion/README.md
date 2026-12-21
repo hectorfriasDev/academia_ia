@@ -19,3 +19,7 @@ Aplicación web en **Angular + NestJS + MySQL** que centraliza apuntes y usa IA 
 - **Backend:** NestJS (TypeORM + class-validator)
 - **Base de datos:** MySQL 8.0 (Docker, puerto `3307`)
 - **IA:** MiniMax API (con flag `AI_MOCK=true` para pruebas)
+
+## Documentación complementaria
+- Bitácora técnica(Notion): [Academia IA — Documentación de Proyecto](https://app.notion.com/p/academia-IA-43c82ade197680c8b108d4d76adec1db?source=copy_link)
+- Especificación ODD del repo: `descripcion/odd-academia-ia.md`

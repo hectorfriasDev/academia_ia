@@ -1,0 +1,353 @@
+<section class="quiz">
+  <h3 class="detail__subtitle">Evaluaciones</h3>
+
+  @if (errorMessage) {
+    <p class="alert alert--error">{{ errorMessage }}</p>
+  }
+
+  @if (quiz === null) {
+    <form class="form" [formGroup]="form" (ngSubmit)="generate()">
+      <div class="field">
+        <label class="field__label" for="quiz-title">Título</label>
+        <input
+          id="quiz-title"
+          class="field__control"
+          type="text"
+          formControlName="title"
+          placeholder="Ej: Evaluación de repaso"
+        />
+      </div>
+
+      <div class="quiz__row">
+        <div class="field">
+          <label class="field__label" for="quiz-difficulty">Dificultad</label>
+          <select
+            id="quiz-difficulty"
+            class="field__control"
+            formControlName="difficulty"
+          >
+            @for (difficulty of difficulties; track difficulty) {
+              <option [value]="difficulty">{{ difficulty }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="quiz-count">Preguntas</label>
+          <input
+            id="quiz-count"
+            class="field__control"
+            type="number"
+            min="1"
+            max="20"
+            formControlName="questionCount"
+          />
+        </div>
+      </div>
+
+      <button
+        class="button button--primary"
+        type="submit"
+        [disabled]="generating"
+      >
+        <span class="icon" aria-hidden="true">quiz</span>
+        {{ generating ? 'Generando...' : 'Generar evaluación' }}
+      </button>
+    </form>
+
+    <h4 class="detail__subtitle">Evaluaciones del apunte</h4>
+    @if (loadingList) {
+      <p class="detail__empty">Cargando evaluaciones...</p>
+    } @else if (quizzes.length > 0) {
+      <ul class="notes">
+        @for (item of quizzes; track item.id) {
+          <li>
+            <button class="notes__item" type="button" (click)="open(item.id)">
+              <span class="notes__title">{{ item.title }}</span>
+              <span
+                class="badge"
+                [class.badge--approved]="item.status === 'APPROVED'"
+                [class.badge--draft]="item.status !== 'APPROVED'"
+              >
+                {{ item.status }} · {{ item.difficulty }}
+              </span>
+            </button>
+          </li>
+        }
+      </ul>
+    } @else {
+      <p class="detail__empty">Todavía no hay evaluaciones para este apunte.</p>
+    }
+  } @else {
+    <header class="detail__header">
+      <h4 class="card__title">{{ editing ? editTitle : quiz.title }}</h4>
+      <span
+        class="badge"
+        [class.badge--approved]="isApproved"
+        [class.badge--draft]="!isApproved"
+      >
+        {{ quiz.status }} · {{ quiz.difficulty }}
+      </span>
+    </header>
+
+    @if (isApproved && quiz.approvedAt) {
+      <p class="quiz__meta">Aprobada el {{ quiz.approvedAt }}</p>
+    }
+
+    @if (editing) {
+      <div class="quiz__edit">
+        <div class="quiz__row">
+          <div class="field">
+            <label class="field__label" for="edit-title">Título</label>
+            <input
+              id="edit-title"
+              class="field__control"
+              type="text"
+              [(ngModel)]="editTitle"
+            />
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="edit-difficulty">Dificultad</label>
+            <select
+              id="edit-difficulty"
+              class="field__control"
+              [(ngModel)]="editDifficulty"
+            >
+              @for (difficulty of difficulties; track difficulty) {
+                <option [ngValue]="difficulty">{{ difficulty }}</option>
+              }
+            </select>
+          </div>
+        </div>
+
+        @for (
+          question of editQuestions;
+          track question.id;
+          let index = $index
+        ) {
+          <fieldset class="quiz__question">
+            <legend class="quiz__prompt">
+              {{ index + 1 }}. {{ question.questionType }}
+            </legend>
+
+            <div class="field">
+              <label class="field__label" [attr.for]="'prompt-' + question.id">
+                Enunciado
+              </label>
+              <textarea
+                class="field__control field__control--area"
+                [id]="'prompt-' + question.id"
+                rows="3"
+                [(ngModel)]="question.prompt"
+              ></textarea>
+            </div>
+
+            <div class="field">
+              <span class="field__label">Opciones</span>
+              @for (
+                option of question.options;
+                track $index;
+                let optionIndex = $index
+              ) {
+                <input
+                  class="field__control"
+                  type="text"
+                  [readonly]="question.questionType === 'TF'"
+                  [(ngModel)]="question.options[optionIndex]"
+                />
+              }
+            </div>
+
+            <div class="field">
+              <label
+                class="field__label"
+                [attr.for]="'answer-' + question.id"
+              >
+                Respuesta correcta
+              </label>
+              <select
+                class="field__control"
+                [id]="'answer-' + question.id"
+                [(ngModel)]="question.correctAnswer"
+              >
+                @for (option of question.options; track $index) {
+                  <option [value]="option">{{ option }}</option>
+                }
+              </select>
+            </div>
+
+            <div class="field">
+              <label
+                class="field__label"
+                [attr.for]="'justification-' + question.id"
+              >
+                Justificación
+              </label>
+              <textarea
+                class="field__control field__control--area"
+                [id]="'justification-' + question.id"
+                rows="2"
+                [(ngModel)]="question.justification"
+              ></textarea>
+            </div>
+          </fieldset>
+        }
+
+        <div class="quiz__actions">
+          <button
+            class="button button--primary"
+            type="button"
+            [disabled]="savingEdit"
+            (click)="saveEdit()"
+          >
+            {{ savingEdit ? 'Guardando...' : 'Guardar cambios' }}
+          </button>
+          <button
+            class="button button--ghost"
+            type="button"
+            [disabled]="savingEdit"
+            (click)="cancelEdit()"
+          >
+            Cancelar
+          </button>
+        </div>
+      </div>
+    } @else if (result === null) {
+      <form class="quiz__questions" (ngSubmit)="submit()">
+        @for (question of questions; track question.id; let index = $index) {
+          <fieldset class="quiz__question">
+            <legend class="quiz__prompt">
+              {{ index + 1 }}. {{ question.prompt }}
+            </legend>
+
+            @for (option of optionsOf(question); track option) {
+              <label class="quiz__option">
+                <input
+                  type="radio"
+                  [name]="'question-' + question.id"
+                  [value]="option"
+                  [checked]="answers[question.id] === option"
+                  (change)="selectAnswer(question.id, option)"
+                />
+                <span>{{ option }}</span>
+              </label>
+            }
+
+            @if (question.justification) {
+              <p class="quiz__justification">{{ question.justification }}</p>
+            }
+          </fieldset>
+        }
+
+        <div class="quiz__actions">
+          <button
+            class="button button--primary"
+            type="submit"
+            [disabled]="submitting"
+          >
+            {{ submitting ? 'Calificando...' : 'Enviar respuestas' }}
+          </button>
+          @if (canEdit) {
+            <button
+              class="button button--ghost"
+              type="button"
+              (click)="startEdit()"
+            >
+              Editar
+            </button>
+            <button
+              class="button button--ghost"
+              type="button"
+              [disabled]="approving"
+              (click)="askApprove()"
+            >
+              Aprobar
+            </button>
+          }
+          <button
+            class="button button--ghost"
+            type="button"
+            (click)="backToList()"
+          >
+            Volver
+          </button>
+          <span class="quiz__progress">
+            Respondidas: {{ answeredCount }} / {{ questions.length }}
+          </span>
+        </div>
+
+        @if (confirmingApprove) {
+          <div class="quiz__confirm">
+            <p class="quiz__confirm-text">
+              ¿Aprobar esta evaluación? Una vez aprobada no se puede editar.
+            </p>
+            <button
+              class="button button--primary"
+              type="button"
+              [disabled]="approving"
+              (click)="approve()"
+            >
+              {{ approving ? 'Aprobando...' : 'Confirmar aprobación' }}
+            </button>
+            <button
+              class="button button--ghost"
+              type="button"
+              [disabled]="approving"
+              (click)="cancelApprove()"
+            >
+              Cancelar
+            </button>
+          </div>
+        }
+      </form>
+    } @else {
+      <p class="quiz__score">
+        Puntaje: {{ result.score }} de {{ result.total }} ({{
+          result.percentage
+        }}
+        %)
+      </p>
+
+      <ul class="quiz__results">
+        @for (
+          detail of result.details;
+          track detail.questionId;
+          let index = $index
+        ) {
+          <li
+            class="quiz__result"
+            [class.is-correct]="detail.isCorrect"
+            [class.is-incorrect]="!detail.isCorrect"
+          >
+            <p class="quiz__prompt">{{ index + 1 }}. {{ detail.prompt }}</p>
+            <p class="quiz__answer">
+              Tu respuesta: {{ detail.submittedAnswer || 'Sin responder' }}
+            </p>
+            @if (!detail.isCorrect) {
+              <p class="quiz__answer">
+                Respuesta correcta: {{ detail.correctAnswer }}
+              </p>
+            }
+            @if (detail.justification) {
+              <p class="quiz__justification">{{ detail.justification }}</p>
+            }
+          </li>
+        }
+      </ul>
+
+      <div class="quiz__actions">
+        <button class="button button--primary" type="button" (click)="retry()">
+          Reintentar
+        </button>
+        <button
+          class="button button--ghost"
+          type="button"
+          (click)="backToList()"
+        >
+          Volver
+        </button>
+      </div>
+    }
+  }
+</section>

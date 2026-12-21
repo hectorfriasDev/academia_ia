@@ -1,0 +1,78 @@
+<section class="card">
+  <header class="card__head">
+    <h2 class="card__title">Nuevo apunte</h2>
+    <span class="icon" aria-hidden="true">note_add</span>
+  </header>
+
+  <form class="form" [formGroup]="form" (ngSubmit)="submit()">
+    <label class="field">
+      <span class="field__label">Curso</span>
+      <select class="field__control" formControlName="courseId" (change)="onCourseChange()">
+        <option [ngValue]="null" disabled>Selecciona un curso</option>
+        @for (course of courses; track course.id) {
+          <option [ngValue]="course.id">{{ course.name }}</option>
+        }
+      </select>
+    </label>
+
+    <label class="field">
+      <span class="field__label">Título</span>
+      <input
+        class="field__control"
+        type="text"
+        formControlName="title"
+        placeholder="Título del apunte"
+      />
+    </label>
+
+    <label class="field">
+      <span class="field__label">Origen</span>
+      <select class="field__control" formControlName="sourceType" (change)="onSourceTypeChange()">
+        @for (type of sourceTypes; track type) {
+          <option [value]="type">{{ type === 'PDF' ? 'PDF (archivo)' : 'Texto' }}</option>
+        }
+      </select>
+    </label>
+
+    @if (isPdfSource) {
+      <label class="field">
+        <span class="field__label">Archivo PDF</span>
+        <input
+          #fileInput
+          class="field__control field__control--file"
+          type="file"
+          accept="application/pdf,.pdf"
+          (change)="onFileSelected($event)"
+        />
+        @if (selectedFileName) {
+          <span class="field__hint">{{ selectedFileName }} · {{ fileSizeLabel }}</span>
+        } @else {
+          <span class="field__hint">Subí un PDF con texto seleccionable (máximo 10 MB).</span>
+        }
+      </label>
+
+      @if (fileError) {
+        <p class="alert alert--error">{{ fileError }}</p>
+      }
+    } @else {
+      <label class="field">
+        <span class="field__label">Contenido</span>
+        <textarea
+          class="field__control field__control--area"
+          formControlName="rawText"
+          rows="6"
+          placeholder="Pega aquí el contenido del apunte"
+        ></textarea>
+      </label>
+    }
+
+    @if (errorMessage) {
+      <p class="alert alert--error">{{ errorMessage }}</p>
+    }
+
+    <button class="button button--primary" type="submit" [disabled]="saving">
+      <span class="icon" aria-hidden="true">save</span>
+      {{ saving ? 'Guardando…' : 'Guardar apunte' }}
+    </button>
+  </form>
+</section>
